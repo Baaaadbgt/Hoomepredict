@@ -156,6 +156,34 @@ st.caption("HomeValue AI | Machine Learning Project")
 st.divider()
 st.header("🤖 Model Evaluation")
 
+st.markdown("""
+<div style="
+    background-color: #222222;
+    border-left: 4px solid #82C7FF;
+    padding: 18px 20px;
+    border-radius: 8px;
+    margin-top: 10px;
+    margin-bottom: 25px;
+">
+    <h4 style="color: #FFFFFF; margin-top: 0;">
+        What is Model Evaluation?
+    </h4>
+    <p style="color: #D0D0D0; line-height: 1.7; margin-bottom: 8px;">
+        Model Evaluation is a process used to measure how well
+        our machine learning model predicts house prices.
+        It compares the predicted prices with actual prices
+        from the testing dataset.
+    </p>
+    <p style="color: #D0D0D0; line-height: 1.7; margin-bottom: 0;">
+        This section helps users understand the model's
+        prediction errors and overall performance, so they
+        can make better judgments when interpreting
+        the estimated house prices.
+    </p>
+</div>
+""", unsafe_allow_html=True)
+
+
 with open("models/model_metrics.json", "r") as file:
     metrics = json.load(file)
 
