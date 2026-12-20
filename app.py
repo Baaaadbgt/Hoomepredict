@@ -10,13 +10,13 @@ df = pd.read_csv("dataset/cleaned_house_prices.csv")
 
 # Page configuration
 st.set_page_config(
-    page_title="HomeValue AI",
+    page_title="HomeValue - House Price Prediction",
     page_icon="🏠",
     layout="centered"
 )
 
 # Application title
-st.title("🏠 HomeValue AI")
+st.title("🏠 HomeValue - House Price Prediction")
 st.subheader("House Price Prediction in Yogyakarta")
 
 st.write(
@@ -149,7 +149,7 @@ if st.button("Predict House Price", type="primary"):
 
 st.divider()
 
-st.caption("HomeValue AI | Machine Learning Project")
+st.caption("HomeValue - House Price Prediction | Machine Learning Project")
 
 
 # Model Evaluation
