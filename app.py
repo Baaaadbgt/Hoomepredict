@@ -187,31 +187,63 @@ st.markdown("""
 with open("models/model_metrics.json", "r") as file:
     metrics = json.load(file)
 
+
+# Display model evaluation metrics
+
+def format_rupiah_metric(value):
+    if abs(value) >= 1_000_000_000:
+        return f"Rp {value / 1_000_000_000:,.2f} miliar"
+    elif abs(value) >= 1_000_000:
+        return f"Rp {value / 1_000_000:,.2f} juta"
+    else:
+        return f"Rp {value:,.0f}"
 col1, col2, col3 = st.columns(3)
 
 with col1:
     st.metric(
         "MAE",
-        f"Rp {metrics['MAE']:,.0f}"
+        format_rupiah_metric(metrics['MAE'])
     )
+    st.caption("Average prediction error")
 
 with col2:
     st.metric(
         "RMSE",
-        f"Rp {metrics['RMSE']:,.0f}"
+        format_rupiah_metric(metrics['RMSE'])
     )
+    st.caption("Penalizes larger prediction errors")
 
 with col3:
     st.metric(
         "R² Score",
         f"{metrics['R2']:.4f}"
     )
+    st.caption("Explained variation in house prices")
 
 st.markdown("""
-**Metric Explanation:**
+### Understanding the Evaluation Results
 
-- **MAE:** Average absolute difference between actual and predicted prices.
-- **RMSE:** Measures prediction errors and gives larger errors more weight.
-- **R² Score:** Measures how much variation in house prices is explained by the model.
+These metrics help users understand how well HomeValue AI
+predicts house prices. The evaluation is performed using
+testing data that was not used to train the model.
+
+- **MAE (Mean Absolute Error):**
+  Shows the average difference between predicted and actual
+  house prices. A lower MAE means predictions are closer
+  to actual prices on average.
+
+- **RMSE (Root Mean Squared Error):**
+  Measures prediction errors while giving larger errors
+  more weight. A lower RMSE generally indicates better
+  prediction performance.
+
+- **R² Score (Coefficient of Determination):**
+  Shows how much of the variation in house prices can be
+  explained by the model. A value closer to 1 generally
+  indicates a better fit. It does not represent prediction
+  accuracy in percentage.
+
+**Note:** These metrics describe the model's overall
+performance on testing data. Individual predictions may
+still differ from actual property prices.
 """)
-
