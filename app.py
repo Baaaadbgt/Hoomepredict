@@ -29,7 +29,18 @@ st.write(
 st.divider()
 st.header("📊 Dataset Overview")
 
-col1, col2, col3 = st.columns(3)
+# Adjust metric font size
+st.markdown("""
+<style>
+[data-testid="stMetricValue"] {
+    font-size: 1.9rem;
+    white-space: nowrap;
+}
+</style>
+""", unsafe_allow_html=True)
+
+# Make the median column wider
+col1, col2, col3 = st.columns([1, 1.7, 1])
 
 with col1:
     st.metric(
@@ -38,9 +49,10 @@ with col1:
     )
 
 with col2:
+    median_price = df["price"].median()
     st.metric(
         "Median House Price",
-        f"Rp {df['price'].median():,.0f}"
+        f"Rp {median_price:,.0f}"
     )
 
 with col3:
@@ -48,7 +60,6 @@ with col3:
         "Total Locations",
         df["location"].nunique()
     )
-
 # Price Analysis
 st.subheader("Median House Price by Location")
 
