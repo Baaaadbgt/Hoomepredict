@@ -33,7 +33,7 @@ st.header("📊 Dataset Overview")
 st.markdown("""
 <style>
 [data-testid="stMetricValue"] {
-    font-size: 1.9rem;
+    font-size: 2.1rem;
     white-space: nowrap;
 }
 </style>
